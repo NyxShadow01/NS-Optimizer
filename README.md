@@ -57,4 +57,4 @@ Copyright (c) 2026 **NyxShadow**. All rights reserved.
 * **No Resale or Monetization:** Selling, renting, or monetizing this addon or any modified version of it is strictly prohibited.
 * **No Republishing:** Re-uploading or redistributing this addon (on the Steam Workshop, GitHub, or any other website) without prior written permission is strictly forbidden.
 
-See the [LICENSE](LICENSE) file for full details.
+See the [LICENSE](LICENSE.md) file for full details.
