@@ -1,50 +1,76 @@
 # NS Optimizer
 
-A complete, lightweight, and user-friendly **Client & Server Performance Optimizer** for **Garry's Mod**, created by **NyxShadow**.
+**English** | [Français](README_FR.md)
 
-Designed with a modern UI and built-in multi-language support, **NS Optimizer** boosts client FPS through smart entity culling and graphics tweaks while keeping server tickrates stable by managing physics props automatically.
+A lightweight, user-friendly **performance optimizer** for **Garry's Mod**, created by **NyxShadow**.
+
+**NS Optimizer** aims to improve client FPS through smart prop culling and graphics settings, and helps reduce server load by managing physics props. Results depend on the map, the number of props, the installed addons and the player's hardware.
 
 ---
 
 ## Features
 
-### Client-Side Optimization
-* **Graphics & Rendering Tweaks:** Toggle shadows, 3D skybox, post-processing effects, detail props (grass), decals/debris, and texture quality.
-* **Custom Display Distances:** Adjust render distances for **Player Names** and **3D2D Screens** via sliders.
-* **Multicore Rendering:** One-click toggle for Garry's Mod multicore rendering with a built-in crash risk indicator.
+### Smart Prop Culling (client-side rendering, configured by admins)
+* Stops drawing props that are outside the field of view, behind map walls, or too far away (size-based fade distance). Props are not deleted.
+* 5 optimization levels.
+* Supported by default: `prop_physics`, `prop_physics_multiplayer`, `prop_dynamic`, `prop_dynamic_override`, `prop_sphere`, and `prop_ragdoll` (disabled by default, may cause bugs).
+* Superadmins can add other entity classes, with a warning for risky ones.
+* Can run on one chosen gamemode (`Sandbox`, `DarkRP`, `TTT`, `Prop Hunt`, `Murder`) or on all of them.
 
-### Admin & Server-Side Optimization
-* **Smart Prop Culling:** Hide props outside the player's field of view (FOV), behind walls, or beyond a custom fade distance/zone.
-* **Customizable Optimization Levels:** Fine-tune optimization intensity, target specific prop types (`prop_physics`, `prop_physics_multiplayer`, `prop_dynamic`), and configure per-gamemode presets (`Sandbox`, `DarkRP`, `TTT`, `Prop Hunt`, `Murder`, or `All`).
-* **Test Mode & Counter:** Visualize hidden props with bounding boxes and monitor active optimizations in real time.
-* **Physics & Anti-Lag Management:**
-  * Automatically freeze physics props when released with the Physgun.
-  * Disable prop collisions while held with the Physgun to prevent prop-pushing and physics lag.
-  * Auto-freeze all physics props on a configurable timer or manually with a single click.
-  * Automatically clean up props belonging to disconnected players after a set delay.
-* **Real-Time Server Diagnostics:** Monitor live server **Tickrate**, total **Entities**, **Active Physics Objects**, **Player Count**, **Average Ping**, **Average FPS**, and a leaderboard of players with the most spawned props.
+> `prop_static` and `prop_detail` are compiled into the map and **cannot** be culled.
 
-### Multi-Language Support (24 Languages)
-Built-in localization supporting **24 languages** directly from the menu:
-English, Français, Deutsch, Español, Italiano, Português, Русский, Українська, Polski, Nederlands, Svenska, Dansk, Norsk, Suomi, Čeština, Română, Magyar, Ελληνικά, Türkçe, Tiếng Việt, Indonesia, 中文, 日本語, 한국어.
+### Player Settings
+* Toggle shadows, 3D skybox, post-processing effects, detail props (grass), and decals/debris.
+* Set display distances for **player names** and supported **3D2D screens**.
+* Multicore rendering toggle, with an **estimated** crash risk indicator.
+
+Some options depend on what Garry's Mod and the map allow. Baked map shadows cannot be removed.
+
+### Physics & Server Tools
+* Freeze physics props when released with the Physgun.
+* Disable collisions while a prop is held with the Physgun.
+* Freeze all physics props and ragdolls (map props included), on a timer or with one click.
+* Remove props, ragdolls and effects left by disconnected players, on a timer or with one click. Only items spawned through the spawn menu after installation are tracked.
+
+### Diagnostics
+Server tickrate, entity count, active physics objects, player count, average ping and FPS, and the players with the most props.
+
+### Test Mode
+* `testoptimizer 1`: shows the live culling field of view and outlines the props still rendered.
+* `testoptimizer 2`: freezes the view, shows a 3D wireframe figure at its origin, and lets you rotate it with the numpad (`4`, `6`, `8`, `2`).
+* `testoptimizer 0`: turns test mode off.
+
+### Languages
+24 languages selectable in the menu: English, Français, Deutsch, Español, Italiano, Português, Русский, Українська, Polski, Nederlands, Svenska, Dansk, Norsk, Suomi, Čeština, Română, Magyar, Ελληνικά, Türkçe, Tiếng Việt, Indonesia, 中文, 日本語, 한국어.
+
+The most recent menu texts are only translated into English and French; other languages fall back to English for them.
 
 ---
 
 ## Installation
 
-1. Click the green **Code** button at the top of this repository and select **Download ZIP**.
-2. Extract the downloaded archive.
-3. Rename the folder to `ns-optimizer` (make sure the `lua` folder is directly inside it).
-4. Place the folder into your `garrysmod/addons/` directory.
+1. Click the green **Code** button at the top of this repository, then **Download ZIP**.
+2. Extract the archive.
+3. Rename the folder to `ns-optimizer` (the `lua` folder must be directly inside it).
+4. Move it into `garrysmod/addons/`.
 5. Restart your game or server.
 
 ---
 
-## Usage & Commands
+## Commands
 
-* **Open Menu:** Type `[ns_menuoptimizer]` in the console.
-* **Client Tab:** Available to players to customize their personal FPS and rendering settings.
-* **Admin Tab:** Restricted to administrators to configure server-wide culling, physics rules, diagnostics, and language settings.
+| Command | Description |
+|---|---|
+| `ns_menuoptimizer` | Opens the menu |
+| `optimizer 0/1` | Disables / enables culling (if players are allowed to) |
+| `optimizer_debug 0/1` | Shows the hidden props counter |
+| `testoptimizer 0/1/2` | Test mode |
+
+* **Client view:** available to every player for personal settings.
+* **Admin view:** restricted to the groups in `MenuGroups` (`superadmin` by default).
+* `testoptimizer` and `optimizer_debug` are restricted to `TestGroups` (`superadmin` and `admin` by default).
+
+Command names, groups and default values can be changed in `lua/cl_configs.lua`. Settings saved from the menu are stored in `garrysmod/data/optimizer_config.json` and take priority over that file.
 
 ---
 
@@ -52,9 +78,9 @@ English, Français, Deutsch, Español, Italiano, Português, Русский, У�
 
 Copyright (c) 2026 **NyxShadow**. All rights reserved.
 
-* **Free to Use & Edit:** You are allowed to download, use, and modify this addon for personal use or on your Garry's Mod server free of charge.
-* **Mandatory Credit:** You must clearly credit **NyxShadow** and link back to this official GitHub repository.
-* **No Resale or Monetization:** Selling, renting, or monetizing this addon or any modified version of it is strictly prohibited.
-* **No Republishing:** Re-uploading or redistributing this addon (on the Steam Workshop, GitHub, or any other website) without prior written permission is strictly forbidden.
+* **Free to use and edit:** you may download, use and modify this addon, for personal use or on your Garry's Mod server, free of charge.
+* **Mandatory credit:** you must clearly credit **NyxShadow** and link back to this official GitHub repository.
+* **No resale or monetization:** selling, renting or monetizing this addon, or any modified version of it, is strictly prohibited.
+* **No republishing:** re-uploading or redistributing this addon (Steam Workshop, GitHub or any other website) without prior written permission is strictly forbidden.
 
 See the [LICENSE](LICENSE.md) file for full details.
