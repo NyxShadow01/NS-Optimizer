@@ -1,7 +1,5 @@
 # NS Optimizer
 
-**English** | [Français](README_FR.md)
-
 A lightweight, user-friendly **performance optimizer** for **Garry's Mod**, created by **NyxShadow**.
 
 **NS Optimizer** aims to improve client FPS through smart prop culling and graphics settings, and helps reduce server load by managing physics props. Results depend on the map, the number of props, the installed addons and the player's hardware.
